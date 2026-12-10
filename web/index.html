@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Slobodna veb aplikacija za vežbanje SQL-a u pregledaču.">
+  <title>SQL Vežbaonica</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Gornja traka -->
+  <header class="topbar">
+    <h1 class="logo">SQL <span>Vežbaonica</span></h1>
+    <div class="topbar-right">
+      <span class="progress-label">Rešeno: <strong id="solved-count">0</strong> / <strong id="total-count">3</strong></span>
+      <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Promeni temu">Tema</button>
+    </div>
+  </header>
+
+  <!-- Glavni deo: tri kolone (zadaci | rad | šema baze) -->
+  <main class="layout">
+
+    <!-- Leva kolona: lista zadataka -->
+    <aside class="panel" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Zadaci</h2>
+      <ul id="task-list" class="task-list"></ul>
+    </aside>
+
+    <!-- Srednja kolona: opis zadatka, uređivač, rezultat -->
+    <section class="panel workspace" aria-labelledby="task-title">
+      <div class="task-header">
+        <h2 id="task-title">Zadatak</h2>
+        <span id="task-level" class="badge">Lako</span>
+      </div>
+      <p id="task-description" class="task-description"></p>
+
+      <label for="sql-editor" class="editor-label">Tvoj SQL upit</label>
+      <textarea id="sql-editor" class="editor" rows="8" spellcheck="false"
+        placeholder="SELECT * FROM ucenici;"></textarea>
+
+      <div class="actions">
+        <button id="btn-run" class="btn btn-primary" type="button">Pokreni (Ctrl+Enter)</button>
+        <button id="btn-check" class="btn" type="button">Proveri rešenje</button>
+        <button id="btn-clear" class="btn btn-ghost" type="button">Obriši</button>
+      </div>
+
+      <h3 class="result-title">Rezultat</h3>
+      <div id="result" class="result" aria-live="polite">
+        Ovde će se pojaviti rezultat upita.
+      </div>
+    </section>
+
+    <!-- Desna kolona: šema baze -->
+    <aside class="panel" aria-labelledby="schema-title">
+      <h2 id="schema-title">Šema baze</h2>
+      <div class="schema">
+        <h3>ucenici</h3>
+        <ul>
+          <li>id <small>INTEGER</small></li>
+          <li>ime <small>TEXT</small></li>
+          <li>prezime <small>TEXT</small></li>
+          <li>razred <small>INTEGER</small></li>
+        </ul>
+        <h3>ocene</h3>
+        <ul>
+          <li>id <small>INTEGER</small></li>
+          <li>ucenik_id <small>INTEGER</small></li>
+          <li>predmet <small>TEXT</small></li>
+          <li>ocena <small>INTEGER</small></li>
+        </ul>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="footer">
+    <p>SQL Vežbaonica &middot; slobodan softver (AGPL-3.0) &middot; projekat za Youth Hacking 4 Freedom 2027</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
